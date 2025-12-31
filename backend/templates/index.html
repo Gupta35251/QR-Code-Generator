@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicine Expiry QR Generator</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      color: #007bff;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 2px solid #007bff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056c7;
+    }
+
+    .qr-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #f8f9fa;
+    }
+
+    .download-btn {
+      display:inline-block;
+      padding:12px 20px;
+      background:#28a745;
+      color:white;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:bold;
+      margin-top:15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Medicine Expiry QR Generator</h2>
+
+    <form method="POST">
+      <input type="text" name="expiry" placeholder="Enter Expiry (MMYY)" maxlength="4" required />
+      <input type="text" name="batch" placeholder="Batch Number (Optional)" />
+      <button type="submit">Generate QR</button>
+    </form>
+
+    {% if qr_path %}
+    <div class="qr-box">
+      <h3>Your QR Code</h3>
+      <img src="{{ qr_path }}" width="150px">
+      <br><br>
+      <a href="{{ qr_path }}" download class="download-btn">Download QR</a>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
